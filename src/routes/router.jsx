@@ -13,6 +13,8 @@ import { NotFoundPage } from '../pages/NotFoundPage';
 import { SalesReportPage } from '../pages/admin/SalesReportPage';
 import { InventoryPage } from '../pages/admin/InventoryPage';
 import { ProfilePage } from '../pages/karyawan/ProfilePage';
+import { HomePage } from "../pages/shared/HomePage";
+
 
 export const router = createBrowserRouter([
   { path: '/', element: <Navigate to="/login" replace /> },
@@ -21,19 +23,20 @@ export const router = createBrowserRouter([
   {
   element: <ProtectedRoute allowedRoles={['admin']} />,
   children: [
-    {
-      path: '/admin',
-      element: <AppShell role="admin" />,
-      children: [
-        { index: true, element: <AdminDashboard /> },
+      {
+  path: '/admin',
+  element: <AppShell role="admin" />,
+  children: [
+    { index: true, element: <HomePage /> },
+        { path: 'dashboard', element: <AdminDashboard /> },
         { path: 'produk', element: <ProductsPage mode="admin" /> },
-
         { path: 'inventory', element: <InventoryPage /> },
-
         { path: 'karyawan', element: <EmployeesPage /> },
         { path: 'transaksi', element: <TransactionsPage /> },
         { path: 'laporan', element: <SalesReportPage /> },
         { path: 'tentang-kami', element: <AboutPage /> },
+        
+
       ],
     },
   ],

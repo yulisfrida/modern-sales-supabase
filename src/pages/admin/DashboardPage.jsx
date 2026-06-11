@@ -13,8 +13,9 @@ export default function DashboardPage() {
 
   async function loadSales() {
     const { data, error } = await supabase
-      .from("penjualan")
-      .select("*")
+  .from('profiles')
+  .select('*')
+  .eq('aktif', true);
       .order("tanggal", { ascending: true });
 
     if (error) {

@@ -24,7 +24,10 @@ export function EmployeesPage() {
   const loadEmployees = async () => {
     setLoading(true);
     setErrorMessage('');
-    const { data, error } = await supabase.from('profiles').select('*');
+    const { data, error } = await supabase
+  .from('profiles')
+  .select('*')
+  .eq('aktif', true);
 
     if (error) {
       setErrorMessage(error.message);

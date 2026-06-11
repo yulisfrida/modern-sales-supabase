@@ -1,34 +1,43 @@
 import { NavLink, Outlet, useNavigate } from 'react-router-dom';
 import {
-  BarChart3,
-  Boxes,
-  Info,
+  Home,
   LayoutDashboard,
+  Boxes,
+  Package,
+  Users,
+  ReceiptText,
+  Info,
+  ShoppingCart,
+  User,
+  BarChart3,
   LogOut,
   Menu,
-  ReceiptText,
-  ShoppingCart,
-  Users,
-  User,
-  Package,
   X,
 } from 'lucide-react';
 import { useState } from 'react';
 import { useAuth } from '../contexts/AuthContext';
 
 const adminLinks = [
-  { to: '/admin', label: 'Dashboard', icon: LayoutDashboard },
+  { to: '/admin', label: 'Beranda', icon: Home },
+
+  { to: '/admin/dashboard', label: 'Dashboard', icon: LayoutDashboard },
+
   { to: '/admin/produk', label: 'Produk', icon: Boxes },
+
   { to: '/admin/inventory', label: 'Stok & Inventory', icon: Package },
+
   { to: '/admin/karyawan', label: 'Karyawan', icon: Users },
+
   { to: '/admin/transaksi', label: 'Transaksi', icon: ReceiptText },
+
   { to: '/admin/tentang-kami', label: 'Tentang Kami', icon: Info },
-];;
+];
 
 const karyawanLinks = [
   { to: '/karyawan', label: 'Dashboard', icon: LayoutDashboard },
   { to: '/karyawan/produk', label: 'Produk', icon: Boxes },
   { to: '/karyawan/penjualan', label: 'Penjualan', icon: ShoppingCart },
+  
 
   // MENU BARU
   { to: '/karyawan/transaksi', label: 'Cetak Struk', icon: ReceiptText },
