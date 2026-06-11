@@ -275,12 +275,23 @@ export function EmployeesPage() {
                     <td className="px-5 py-4 text-slate-600">{formatDate(item.created_at)}</td>
                     <td className="px-5 py-4">
                       <div className="flex justify-end gap-2">
-                        <button className="btn-secondary px-2.5" onClick={() => handleEdit(item)} aria-label="Edit karyawan">
-                          <Edit className="h-4 w-4" />
-                        </button>
-                        <button className="btn-danger px-2.5" onClick={() => handleDelete(item.id)} aria-label="Nonaktifkan karyawan">
-                          <Trash2 className="h-4 w-4" />
-                        </button>
+                        <button
+  type="button"
+  className="btn-secondary px-2.5"
+  onClick={() => handleEdit(item)}
+  aria-label="Edit karyawan"
+>
+  <Edit className="h-4 w-4" />
+</button>
+
+<button
+  type="button"
+  className="btn-danger px-2.5"
+  onClick={() => handleDelete(item.id)}
+  aria-label="Nonaktifkan karyawan"
+>
+  <Trash2 className="h-4 w-4" />
+</button>
                       </div>
                     </td>
                   </tr>
